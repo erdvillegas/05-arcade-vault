@@ -13,6 +13,9 @@ Arcade Vault: online arcade platform where users play games and compete for high
 - `npm run lint` — ESLint (flat config, `eslint.config.mjs`)
 - No test runner is configured.
 
+## Skills
+Usa siempre /frontend-design para para diseñar la interface de usuario
+
 ## Next.js version warning
 
 Next 16.5.1 / React 19.3 with breaking changes versus common training data. Before writing Next code, read the relevant guide in `node_modules/next/dist/docs/` (start at `index.md`). `next.config.ts` enables `cacheComponents`, `partialPrefetching` and `experimental.agentFeedback`, so caching/rendering semantics differ from classic App Router. `AGENTS.md` (auto-maintained by `next dev`) holds the agent-feedback reporting procedure; commit it rather than removing it.
