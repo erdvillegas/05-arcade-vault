@@ -13,7 +13,7 @@ export default function AuthForm() {
   // ponytail: sin autenticación en esta spec; enviar solo vuelve a la biblioteca.
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    router.push("/");
+    router.push("/games");
   };
 
   return (
@@ -67,7 +67,7 @@ export default function AuthForm() {
           </button>
         </form>
 
-        <button className="btn ghost" style={{ width: "100%", marginTop: 10 }} onClick={() => router.push("/")}>
+        <button className="btn ghost" style={{ width: "100%", marginTop: 10 }} onClick={() => router.push("/games")}>
           JUGAR COMO INVITADO
         </button>
 

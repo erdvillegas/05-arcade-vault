@@ -10,7 +10,8 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   const cls = (active: boolean) => (active ? "active" : "");
-  const library = cls(pathname === "/" || pathname.startsWith("/juegos/"));
+  const home = cls(pathname === "/");
+  const library = cls(pathname === "/games" || pathname.startsWith("/games/"));
   const salon = cls(pathname === "/salon");
   const auth = cls(pathname === "/auth");
   const close = () => setOpen(false);
@@ -25,7 +26,8 @@ export default function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={library}>Biblioteca</Link>
+          <Link href="/" className={home}>Inicio</Link>
+          <Link href="/games" className={library}>Biblioteca</Link>
           <Link href="/salon" className={salon}>Salón de la Fama</Link>
         </div>
         <div className="spacer"></div>
@@ -44,7 +46,8 @@ export default function Nav() {
       <div className={"av-mobile-backdrop" + (open ? " open" : "")} onClick={close}></div>
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>MENÚ</div>
-        <Link href="/" className={library} onClick={close}>Biblioteca</Link>
+        <Link href="/" className={home} onClick={close}>Inicio</Link>
+        <Link href="/games" className={library} onClick={close}>Biblioteca</Link>
         <Link href="/salon" className={salon} onClick={close}>Salón de la Fama</Link>
         <Link href="/auth" className={auth} onClick={close}>Iniciar Sesión</Link>
         <div style={{ flex: 1 }}></div>
