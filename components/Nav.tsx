@@ -13,6 +13,7 @@ export default function Nav() {
   const home = cls(pathname === "/");
   const library = cls(pathname === "/games" || pathname.startsWith("/games/"));
   const salon = cls(pathname === "/salon");
+  const about = cls(pathname === "/acerca");
   const auth = cls(pathname === "/auth");
   const close = () => setOpen(false);
 
@@ -29,6 +30,7 @@ export default function Nav() {
           <Link href="/" className={home}>Inicio</Link>
           <Link href="/games" className={library}>Biblioteca</Link>
           <Link href="/salon" className={salon}>Salón de la Fama</Link>
+          <Link href="/acerca" className={about}>Acerca de</Link>
         </div>
         <div className="spacer"></div>
         <div className="coin-counter">
@@ -49,6 +51,7 @@ export default function Nav() {
         <Link href="/" className={home} onClick={close}>Inicio</Link>
         <Link href="/games" className={library} onClick={close}>Biblioteca</Link>
         <Link href="/salon" className={salon} onClick={close}>Salón de la Fama</Link>
+        <Link href="/acerca" className={about} onClick={close}>Acerca de</Link>
         <Link href="/auth" className={auth} onClick={close}>Iniciar Sesión</Link>
         <div style={{ flex: 1 }}></div>
         <div className="pixel" style={{ fontSize: 9, color: "var(--ink-faint)", letterSpacing: "0.16em" }}>
