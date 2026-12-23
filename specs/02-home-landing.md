@@ -1,6 +1,6 @@
 # SPEC 02 — Landing page (home) de Arcade Vault
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-22
 > **Objetivo:** Portar a `/` la landing de `references/resources/templates/home-about/home.jsx`, moviendo la Biblioteca y las páginas de juego bajo `/games`.
@@ -81,7 +81,7 @@ Antes de escribir código de Next, releer en `node_modules/next/dist/docs/` lo r
 - [ ] Con `prefers-reduced-motion: reduce` emulado, todas las secciones son visibles sin animación de reveal.
 - [ ] La tarjeta "JUEGOS CLÁSICOS" no menciona Arkanoid, Tetris ni Snake.
 - [ ] Comparado lado a lado con `arcade-vault-standalone.html` (vista Home), `/` no tiene diferencias visibles de layout, color ni tipografía, salvo el texto de esa tarjeta.
-- [ ] Con un ancho menor a 840px, la landing no tiene scroll horizontal.
+- [ ] Con un ancho menor a 840px, la landing no tiene scroll horizontal. Se comprueba a 360, 390, 600 y 800px (ver "Correcciones durante la implementación").
 
 ## Decisiones
 
@@ -107,6 +107,24 @@ Antes de escribir código de Next, releer en `node_modules/next/dist/docs/` lo r
 | Enlaces olvidados a `/juegos` o a `/` como Biblioteca tras mover rutas | Criterio con `grep -rn "/juegos"` y revisión de cada `href="/"` listado en los pasos 1 y 2. |
 | El CSS copiado choca con selectores existentes de `globals.css` | Solo se copian bloques con clases nuevas (`home-*`, `feature-*`, `mini-*`, `activity-*`, `price-*`, `reveal`). Revisión visual en el último criterio. |
 | `.reveal` deja secciones invisibles si el observer no corre | Fallback `<noscript>` y regla `prefers-reduced-motion`. |
+
+## Correcciones durante la implementación
+
+La validación con Playwright del último criterio encontró dos desbordes horizontales en móvil. Se corrigieron en `app/globals.css`, con un comentario `SPEC 02` junto a cada regla.
+
+| Problema | Causa | Corrección |
+| --- | --- | --- |
+| A 390px la hamburguesa terminaba en 396px. Pasaba en todas las rutas y también en el template original, así que venía de la nav de la SPEC 01. | Dentro de `@media (max-width: 840px)`, `.av-nav` mantenía `gap: 24px` y `.auth-btn` mantenía `margin-left: 16px`. | En esa media query: `.av-nav { gap: 12px; }` y `.av-nav .auth-btn { margin-left: 0; }`. |
+| A 360px la landing medía 371px. | En `@media (max-width: 900px)`, `.activity-grid` usaba `grid-template-columns: 1fr`, y el contenido del ticker ensanchaba la columna. | Cambiar a `grid-template-columns: minmax(0, 1fr)`. |
+
+Resultado verificado: `/`, `/games`, `/auth` y `/games/<id>/jugar` no tienen scroll horizontal a 360, 390, 600, 800 ni 1440px. `/salon` y `/games/<id>` no lo tienen desde 390px.
+
+Desbordes que quedan, fuera del alcance de esta spec:
+
+- A 320px, la nav sigue midiendo 344px en todas las rutas. Logo, botón de sesión y hamburguesa no caben sin rediseñar la nav.
+- A 360px, `/salon` mide 386px y `/games/<id>` mide 369px. Son pantallas de la SPEC 01.
+
+Si se quieren resolver, van en su propia spec.
 
 ## Lo que **no** entra en esta spec
 

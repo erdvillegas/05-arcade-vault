@@ -22,7 +22,7 @@ export default function NotFound() {
       <p className="mt-5 max-w-[46ch] font-mono text-sm leading-relaxed text-ink-dim">
         Ese juego no está en el vault. Revisa la dirección o elige otro desde la biblioteca.
       </p>
-      <Link href="/" className="btn lg mt-9">
+      <Link href="/games" className="btn lg mt-9">
         VOLVER AL VAULT
       </Link>
     </section>
