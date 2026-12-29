@@ -1,0 +1,6 @@
+references/
+.agents/
+.claude/skills/
+package-lock.json
+next-env.d.ts
+AGENTS.md
